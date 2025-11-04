@@ -217,7 +217,7 @@ export default function Portfolio() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="font-display text-7xl md:text-6xl font-bold text-purple-900 mb-4">Projects</h2>
-            <p className="text-xl text-purple-700">Desarrollos Full Stack • React + Python + Game development</p>
+            <p className="text-xl text-purple-700">Full Stack • React + Python + Game development</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -249,12 +249,12 @@ export default function Portfolio() {
                   <div className="flex gap-4">
                     <a href={project.github} className="flex items-center gap-2 text-purple-600 hover:text-purple-800 font-semibold transition">
                       <Github size={20} />
-                      <span>Código</span>
+                      <span>Code</span>
                     </a>
                     {project.demo && (
                       <a href={project.demo} className="flex items-center gap-2 text-purple-600 hover:text-purple-800 font-semibold transition">
                         <ExternalLink size={20} />
-                        <span>Demo en Vivo</span>
+                        <span>Demo</span>
                       </a>
                     )}
                   </div>
