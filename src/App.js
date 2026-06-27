@@ -178,7 +178,7 @@ export default function Portfolio() {
               <h2 className="font-display text-5xl font-bold text-purple-900 mb-6">About</h2>
               <div className="space-y-4 text-purple-900 text-lg">
                 <p className="leading-relaxed">
-                  I’m a first-year Software Engineering student with over one year of experience in web development, focusing mainly on frontend technologies. I’m passionate about creating modern, functional, and scalable applications, combining user-centered design with clean and efficient code
+                  I’m a Software Engineering student with over two years of experience in web development, focusing mainly on frontend technologies. I’m passionate about creating modern, functional, and scalable applications, combining user-centered design with clean and efficient code
                 </p>
                 <p className="leading-relaxed">
                   I have knowledge in technical art and a growing interest in game development, allowing me to bridge the gap between visual creativity and technical problem-solving.                </p>
