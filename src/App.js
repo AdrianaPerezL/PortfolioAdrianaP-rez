@@ -192,7 +192,7 @@ export default function Portfolio() {
                 <div className="space-y-3">
                   <div>
                     <p className="font-semibold text-purple-900">Software Development and Data Science Engineering</p>
-                    <p className="text-purple-700 text-sm">Universidad Evangélica de El Salvador • First year</p>
+                    <p className="text-purple-700 text-sm">Universidad Evangélica de El Salvador • Second year</p>
                   </div>
                   <div>
                     <p className="font-semibold text-purple-900">Web frontend development</p>
@@ -333,7 +333,7 @@ export default function Portfolio() {
                 <div className="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
                   <Server size={32} />
                 </div>
-                <h3 className="text-3xl font-bold text-purple-900">Backend & CMS</h3>
+                <h3 className="text-3xl font-bold text-purple-900">Backend & Databases</h3>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
@@ -341,16 +341,16 @@ export default function Portfolio() {
                   <p className="text-xs text-green-700">Scripting</p>
                 </div>
                 <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">WordPress</p>
-                  <p className="text-xs text-green-700">CMS</p>
+                  <p className="font-bold text-green-900">.NET/C#</p>
+                  <p className="text-xs text-green-700">REST API Development</p>
                 </div>
                 <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">PHP</p>
-                  <p className="text-xs text-green-700">Web Dev</p>
+                  <p className="font-bold text-green-900">MySQL</p>
+                  <p className="text-xs text-green-700">Relational Database</p>
                 </div>
                 <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">Divi</p>
-                  <p className="text-xs text-green-700">Page Builder</p>
+                  <p className="font-bold text-green-900">MongoDB</p>
+                  <p className="text-xs text-green-700">NoSQL Database</p>
                 </div>
               </div>
             </div>
