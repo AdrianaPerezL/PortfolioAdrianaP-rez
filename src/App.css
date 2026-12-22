@@ -1,0 +1,40 @@
+.gingham-green {
+  background-color: #f4f9e8;
+  background-image:
+    linear-gradient(90deg, rgba(163, 210, 120, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(163, 210, 120, 0.55) 50%, transparent 50%);
+  background-size: 38px 38px;
+}
+.gingham-pink {
+  background-color: #fff0f2;
+  background-image:
+    linear-gradient(90deg, rgba(226, 78, 102, 0.58) 50%, transparent 50%),
+    linear-gradient(rgba(226, 78, 102, 0.58) 50%, transparent 50%);
+  background-size: 20px 20px;
+}
+.gingham-yellow {
+  background-color: #fcfbe3;
+  background-image:
+    linear-gradient(90deg, rgba(212, 224, 118, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(212, 224, 118, 0.55) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+.paper-cream {
+  background-color: #f5f2d8;
+  background-image: radial-gradient(rgba(120, 90, 50, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+.scallop-bottom {
+  position: relative;
+}
+.scallop-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -24px;
+  height: 24px;
+  background-image: radial-gradient(circle at 36px 0, #a3d278 36px, transparent 37px);
+  background-size: 72px 24px;
+  background-repeat: repeat-x;
+}

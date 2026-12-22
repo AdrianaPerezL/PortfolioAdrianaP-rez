@@ -1,492 +1,553 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, ExternalLink, Code2, Database, Server, Globe, Menu, X, Gamepad2, BrainCircuit, Wrench, Smartphone } from 'lucide-react';
-import hero2 from './assets/images/hero2.png';
-import photoAdriana from './assets/images/photo_adriana_.png';
+import './App.css';
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ExternalLink,
+  Code2,
+  Server,
+  Gamepad2,
+  BrainCircuit,
+  Wrench,
+  Smartphone,
+  Menu,
+  X,
+  Heart,
+} from 'lucide-react';
+import photoAdriana from './assets/images/photo_adri_1.png';
 import project1img from './assets/images/pokeapi.png';
 import project2img from './assets/images/project2.png';
 import project3img from './assets/images/project3.png';
 import project4img from './assets/images/project4.png';
-import contactbackground from './assets/images/contact.png';
 
+/* SVGs decorativos del scrapbook  */
+const StrawberryIcon = () => (
+  <svg width="42" height="42" viewBox="0 0 64 64" className="inline-block -rotate-12 drop-shadow">
+    <path
+      d="M32 16 C16 16, 10 30, 14 44 C18 55, 28 58, 32 58 C36 58, 46 55, 50 44 C54 30, 48 16, 32 16 Z"
+      fill="#e04f6a"
+    />
+    <path d="M22 18 C26 10, 38 10, 42 18 C36 16, 28 16, 22 18 Z" fill="#8cc63f" />
+    <path d="M32 6 L34 15 L30 15 Z" fill="#6b9e2b" />
+    <circle cx="24" cy="30" r="1.5" fill="#f9e6b3" />
+    <circle cx="32" cy="27" r="1.5" fill="#f9e6b3" />
+    <circle cx="40" cy="30" r="1.5" fill="#f9e6b3" />
+    <circle cx="28" cy="39" r="1.5" fill="#f9e6b3" />
+    <circle cx="36" cy="39" r="1.5" fill="#f9e6b3" />
+    <circle cx="32" cy="48" r="1.5" fill="#f9e6b3" />
+  </svg>
+);
 
+const PaperclipIcon = () => (
+  <svg
+    width="36"
+    height="72"
+    viewBox="0 0 40 80"
+    className="drop-shadow-md"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M28 24 V58 C28 66.8 20.8 74 12 74 C6.5 74 2 69.5 2 64 V18 C2 10.3 8.3 4 16 4 C23.7 4 30 10.3 30 18 V52 C30 56.4 26.4 60 22 60 C17.6 60 14 56.4 14 52 V24"
+      stroke="#c8374a"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
 
+const CornerFiligree = ({ className = '' }) => (
+  <svg
+    width="44"
+    height="44"
+    viewBox="0 0 50 50"
+    className={`text-[#c8374a]/70 pointer-events-none ${className}`}
+    fill="none"
+  >
+    <path
+      d="M6 44 C6 20, 20 6, 44 6 M6 28 C14 28, 28 14, 28 6 M14 14 C18 18, 18 22, 14 22"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const WashiTape = ({ color = 'bg-[#e6b3b3]/80', className = '' }) => (
+  <div
+    className={`h-6 w-24 ${color} shadow-sm backdrop-blur-[1px] absolute -top-3 left-1/2 -translate-x-1/2 z-20 ${className}`}
+    style={{
+      clipPath: 'polygon(4% 0%, 96% 2%, 100% 98%, 0% 95%)',
+    }}
+  />
+);
+
+/*  Componente principal */
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const projects = [
     {
-      title: "Pokeapi",
-      description: "React web application that consumes the PokeAPI using Axios, with a reusable component-based architecture and state management with React Hooks.",
-      tech: ["React", "Axios", "JavaScript", "REST API", "React Hooks"],
+      title: 'Pokeapi',
+      description:
+        'React web application that consumes the PokeAPI using Axios, with a reusable component-based architecture and state management with React Hooks.',
+      tech: ['React', 'Axios', 'JavaScript', 'REST API', 'React Hooks'],
       image: project1img,
-      github: "https://github.com/AdrianaPerezL/Proyecto-React-Frontend-pokeapi.git",
-      demo: "https://pokeapi-brown-five.vercel.app/"
+      github: 'https://github.com/AdrianaPerezL/Proyecto-React-Frontend-pokeapi.git',
+      demo: 'https://pokeapi-brown-five.vercel.app/',
+      tilt: '-rotate-2',
+      tapeColor: 'bg-[#f2c6c2]/85',
     },
     {
-      title: "Aula 503",
-      description: "Educational web platform built with React featuring user authentication, course management, and interactive quizzes. Implemented protected routing with React Router (useNavigate), session persistence using cookies, and API integration with Axios for user data management.",
-      tech: ["React", "React DOM", "Axios", "JavaScript", "Chart.js"],
+      title: 'Aula 503',
+      description:
+        'Educational web platform built with React featuring user authentication, course management, and interactive quizzes. Implemented protected routing with React Router (useNavigate), session persistence using cookies, and API integration with Axios for user data management.',
+      tech: ['React', 'React DOM', 'Axios', 'JavaScript', 'Chart.js'],
       image: project2img,
-      github: "https://github.com/AdrianaPerezL/ProyectoFinalPaginaEstudiantes.git",
-      demo: "https://proyecto-final-pagina-estudiantes.vercel.app/"
+      github: 'https://github.com/AdrianaPerezL/ProyectoFinalPaginaEstudiantes.git',
+      demo: 'https://proyecto-final-pagina-estudiantes.vercel.app/',
+      tilt: 'rotate-1',
+      tapeColor: 'bg-[#c9e4a7]/85',
     },
     {
-      title: "Car customization Roblox Game",
-      description: "A comprehensive car customization system for Roblox, combining 3D modeling, AI-generated textures, and interactive gameplay mechanics.",
-      tech: ["Lua", "3D Modeling", "Textures", "Blender"],
+      title: 'Car customization Roblox Game',
+      description:
+        'A comprehensive car customization system for Roblox, combining 3D modeling, AI-generated textures, and interactive gameplay mechanics.',
+      tech: ['Lua', '3D Modeling', 'Textures', 'Blender'],
       image: project3img,
-      github: "https://github.com/AdrianaPerezL/CarCustomization.git",
-      demo: "https://drive.google.com/file/d/1yAgrr-WOsicXgTB_lFDrohpup360BlLr/view?usp=sharing"
+      github: 'https://github.com/AdrianaPerezL/CarCustomization.git',
+      demo: 'https://drive.google.com/file/d/1yAgrr-WOsicXgTB_lFDrohpup360BlLr/view?usp=sharing',
+      tilt: '-rotate-1',
+      tapeColor: 'bg-[#f7e7a9]/85',
     },
     {
-      title: "Board Game Unreal Engine",
-      description: "Collaborative card-based board game developed in Unreal Engine 5 as part of a development team. Implemented game mechanics using Blueprint visual scripting and created visual effects with Niagara particle system. Worked alongside team members on asset integration, gameplay programming, and project coordination, gaining proficiency in version control and collaborative game development workflows.",
-      tech: ["Unreal Engine 5", "Blender", "Blueprint Visual Scripting", "Material Editor"],
+      title: 'Board Game Unreal Engine',
+      description:
+        'Collaborative card-based board game developed in Unreal Engine 5 as part of a development team. Implemented game mechanics using Blueprint visual scripting and created visual effects with Niagara particle system. Worked alongside team members on asset integration, gameplay programming, and project coordination, gaining proficiency in version control and collaborative game development workflows.',
+      tech: ['Unreal Engine 5', 'Blender', 'Blueprint Visual Scripting', 'Material Editor'],
       image: project4img,
-      github: "https://github.com/Clayvets/MemoryCardGame.git",
-      demo: "https://drive.google.com/file/d/1TgS4bNI-bDXj6v8khIyxnZ8E2zjhcQ99/view?usp=sharing"
-    }
+      github: 'https://github.com/Clayvets/MemoryCardGame.git',
+      demo: 'https://drive.google.com/file/d/1TgS4bNI-bDXj6v8khIyxnZ8E2zjhcQ99/view?usp=sharing',
+      tilt: 'rotate-2',
+      tapeColor: 'bg-[#e7b5c1]/85',
+    },
+  ];
+
+  const skillGroups = [
+    {
+      title: 'Frontend',
+      icon: <Code2 size={20} />,
+      badge: 'bg-[#b3d9ff] text-[#1e3a5f]',
+      items: ['React (1 yr)', 'JavaScript ES6+', 'HTML5', 'CSS3 / Tailwind'],
+    },
+    {
+      title: 'Game Dev',
+      icon: <Gamepad2 size={20} />,
+      badge: 'bg-[#d9c2f0] text-[#3c1f5c]',
+      items: ['Blender (3D Modeling)', 'Unreal Engine 5', 'Lua Scripting'],
+    },
+    {
+      title: 'Backend & Databases',
+      icon: <Server size={20} />,
+      badge: 'bg-[#c3e6b0] text-[#264d1a]',
+      items: ['Python', '.NET / C# REST APIs', 'MySQL', 'MongoDB'],
+    },
+    {
+      title: 'AI & ML',
+      icon: <BrainCircuit size={20} />,
+      badge: 'bg-[#f7c6d0] text-[#6b1d2e]',
+      items: ['ComfyUI Workflows', 'Blender AI', 'Prompt Engineering', 'Synthetic Data'],
+    },
+    {
+      title: 'Tools',
+      icon: <Wrench size={20} />,
+      badge: 'bg-[#f5dfa6] text-[#5c4310]',
+      items: ['Git', 'GitHub', 'VS Code', 'Postman', 'Digital Ocean'],
+    },
   ];
 
   return (
-    <div className="bg-gray-50">
-      {/* Header */}
-      <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg py-4' : 'bg-transparent py-6'
-        }`}>
-        <div className="container mx-auto px-6 flex justify-between items-center">
-          <h1 className={`text-2xl font-bold transition-all ${scrolled ? 'text-purple-900' : 'text-white'
-            }`}>
+    <div className="min-h-screen bg-[#2b1e19] text-[#3b2a22] font-sans overflow-x-hidden selection:bg-[#e24e66] selection:text-white">
+      {/* Header flotante */}
+      <header
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#2b1e19]/95 backdrop-blur-md shadow-lg py-3 border-b border-[#a3d278]/30'
+            : 'bg-transparent py-4'
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+          <a
+            href="#inicio"
+            className={`font-serif text-3xl font-bold tracking-wide transition ${
+              scrolled ? 'text-[#d9eb8d]' : 'text-[#2b1e19]'
+            }`}
+          >
             Adriana Pérez
-          </h1>
-          <nav className="hidden md:flex gap-8">
-            <a href="#inicio" className={`hover:text-purple-600 transition font-medium ${scrolled ? 'text-gray-800' : 'text-white'
-              }`}>Home</a>
-            <a href="#sobre-mi" className={`hover:text-purple-600 transition font-medium ${scrolled ? 'text-gray-800' : 'text-white'
-              }`}>About</a>
-            <a href="#proyectos" className={`hover:text-purple-600 transition font-medium ${scrolled ? 'text-gray-800' : 'text-white'
-              }`}>Projects</a>
-            <a href="#habilidades" className={`hover:text-purple-600 transition font-medium ${scrolled ? 'text-gray-800' : 'text-white'
-              }`}>Skills</a>
-            <a href="#contacto" className={`hover:text-purple-600 transition font-medium ${scrolled ? 'text-gray-800' : 'text-white'
-              }`}>Contact</a>
+          </a>
+
+          <nav className="hidden md:flex gap-7 text-lg font-semibold">
+            {[
+              ['Home', '#inicio'],
+              ['About', '#sobre-mi'],
+              ['Projects', '#proyectos'],
+              ['Skills', '#habilidades'],
+              ['Contact', '#contacto'],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                className={`transition hover:text-[#e24e66] ${
+                  scrolled ? 'text-[#f5f2d8]' : 'text-[#2b1e19]'
+                }`}
+              >
+                {label}
+              </a>
+            ))}
           </nav>
+
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className={`md:hidden ${scrolled ? 'text-gray-800' : 'text-white'}`}
+            className={`md:hidden ${scrolled ? 'text-[#f5f2d8]' : 'text-[#2b1e19]'}`}
+            aria-label="Toggle menu"
           >
-            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {menuOpen && (
-          <div className="md:hidden bg-white shadow-lg">
-            <nav className="flex flex-col p-6 gap-4">
-              <a href="#inicio" className="text-gray-800 hover:text-purple-600 font-medium" onClick={() => setMenuOpen(false)}>Home</a>
-              <a href="#sobre-mi" className="text-gray-800 hover:text-purple-600 font-medium" onClick={() => setMenuOpen(false)}>About</a>
-              <a href="#proyectos" className="text-gray-800 hover:text-purple-600 font-medium" onClick={() => setMenuOpen(false)}>Projects</a>
-              <a href="#habilidades" className="text-gray-800 hover:text-purple-600 font-medium" onClick={() => setMenuOpen(false)}>Skills</a>
-              <a href="#contacto" className="text-gray-800 hover:text-purple-600 font-medium" onClick={() => setMenuOpen(false)}>Contact</a>
+          <div className="md:hidden bg-[#f5f2d8] border-t-2 border-[#a3d278] shadow-xl">
+            <nav className="flex flex-col p-5 gap-3 font-semibold text-[#3b2a22]">
+              {[
+                ['Home', '#inicio'],
+                ['About', '#sobre-mi'],
+                ['Projects', '#proyectos'],
+                ['Skills', '#habilidades'],
+                ['Contact', '#contacto'],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="hover:text-[#e24e66]"
+                >
+                  {label}
+                </a>
+              ))}
             </nav>
           </div>
         )}
       </header>
 
-      {/* Hero Section */}
+      {/* Banner superior gingham con ondas */}
+      <div id="inicio" className="gingham-green scallop-bottom h-28 md:h-36 w-full shadow-md" />
 
-      <section id="inicio" className="relative min-h-screen bg-[#b6b0ee] flex items-center justify-center overflow-hidden">
+      {/* Sección principal tipo scrapbook: About Me + Envelope + Right Resume Sheet */}
+      <section id="sobre-mi" className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20">
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          {/* COLUMNA IZQUIERDA: Título + Sobre abierto + Foto + Contacto */}
+          <div className="lg:col-span-6 relative">
+            <div className="mb-8 -rotate-3 inline-flex items-center gap-3">
+              <h1 className="font-serif text-5xl sm:text-6xl font-bold text-[#d9eb8d] drop-shadow-[0_3px_0_rgba(0,0,0,0.45)]">
+                About Me
+              </h1>
+              <StrawberryIcon />
+            </div>
 
-        {/* Estrellas decorativas */}
-        <div className="absolute top-20 left-20 text-purple-600 text-4xl animate-pulse">✦</div>
-        <div className="absolute top-32 right-32 text-purple-600 text-2xl animate-pulse delay-100">✦</div>
-        <div className="absolute bottom-40 left-40 text-purple-600 text-3xl animate-pulse delay-200">✦</div>
-        <div className="absolute bottom-32 right-24 text-purple-600 text-2xl animate-pulse delay-300">✦</div>
-        <div className="absolute top-1/2 left-32 text-purple-600 text-xl animate-pulse">✦</div>
-        <div className="absolute top-1/3 right-40 text-purple-600 text-2xl animate-pulse delay-150">✦</div>
+            <div className="relative pt-10 pb-8 px-4 sm:px-6">
+              <div className="bg-[#e86375] rounded-2xl shadow-2xl p-3 sm:p-5 -rotate-2 transition-transform duration-300 hover:rotate-0">
+                <div className="paper-cream relative rounded-xl p-6 sm:p-8 shadow-inner border border-[#dfd5a5] -mt-12">
+                  <CornerFiligree className="absolute top-2 left-2" />
+                  <CornerFiligree className="absolute top-2 right-2 rotate-90" />
 
-        <div className="container mx-auto px-6 py-20 text-center relative z-10">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#c8374a] text-center mb-4">
+                    Hello!
+                  </h2>
 
-          {/* Imagen de Adriana Pérez */}
-          <div className="mb-12">
-            <img
-              src={hero2}
-              alt="Adriana Pérez"
-              className="w-full max-w-5xl mx-auto"
-            />
+                  <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#3b2a22]">
+                    <p>
+                      I’m <strong>Adriana Pérez</strong>, a Software Engineering student with over
+                      two years of experience in web development, focusing mainly on frontend
+                      technologies. I love building modern, functional, and scalable applications
+                      with clean, efficient code.
+                    </p>
+                    <p>
+                      I also have knowledge in technical art and game development, bridging visual
+                      creativity with technical problem-solving through React, Python, and 3D tools.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex justify-between items-center text-white/90 text-xs font-medium px-2">
+                  <span>Frontend Developer</span>
+                  <span>React • Python • Game Dev</span>
+                </div>
+              </div>
+
+              <div className="relative sm:absolute sm:-left-6 sm:bottom-8 mt-6 sm:mt-0 w-36 sm:w-40 mx-auto gingham-pink p-2.5 rounded-lg shadow-xl -rotate-6 hover:rotate-0 transition-transform duration-300 z-20">
+                <div className="overflow-hidden rounded bg-white aspect-square">
+                  <img
+                    src={photoAdriana}
+                    alt="Adriana Pérez"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="relative sm:ml-28 mt-5 gingham-yellow rounded-xl p-4 shadow-xl rotate-2 hover:rotate-0 transition-transform duration-300 border-4 border-white/80 z-10">
+                <ul className="space-y-2 text-xs sm:text-sm font-medium text-[#3b2a22]">
+                  <li>
+                    <a
+                      href="https://github.com/AdrianaPerezL"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 hover:text-[#c8374a] transition"
+                    >
+                      <Github size={16} className="text-[#c8374a]" />
+                      <span>@AdrianaPerezL</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/in/adriana-p%C3%A9rez-3b3b80214/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 hover:text-[#c8374a] transition"
+                    >
+                      <Linkedin size={16} className="text-[#c8374a]" />
+                      <span>Adriana Pérez</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="mailto:adrianaperez1796@gmail.com"
+                      className="flex items-center gap-2 hover:text-[#c8374a] transition break-all"
+                    >
+                      <Mail size={16} className="text-[#c8374a] shrink-0" />
+                      <span>adrianaperez1796@gmail.com</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tel:+50379115254"
+                      className="flex items-center gap-2 hover:text-[#c8374a] transition"
+                    >
+                      <Smartphone size={16} className="text-[#c8374a]" />
+                      <span>+503 7911-5254</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <p className="text-2xl md:text-2xl text-purple-900 mb-4 font-bold">
-            Frontend Developer
-          </p>
-          <p className="text-lg text-purple-800 mb-12 max-w-2xl mx-auto">
-            React • Python • Game development
-          </p>
+          {/* COLUMNA DERECHA*/}
+          <div id="habilidades" className="lg:col-span-6 relative mt-6 lg:mt-0">
+            <div className="hidden sm:block absolute -left-8 top-24 w-44 h-64 gingham-green rounded-3xl -rotate-12 shadow-lg opacity-95" />
+            <div className="hidden sm:block absolute -right-6 bottom-12 w-40 h-56 gingham-green rounded-3xl rotate-12 shadow-lg opacity-95" />
 
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <a href="#proyectos" className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-4 rounded-full font-semibold transition transform hover:scale-105 shadow-xl">
-              See Projects
-            </a>
-            <a href="#contacto" className="bg-white hover:bg-purple-50 text-purple-900 px-8 py-4 rounded-full font-semibold transition transform hover:scale-105 shadow-xl">
-              Contact
-            </a>
-          </div>
+            <div className="relative paper-cream rounded-md shadow-2xl p-7 sm:p-10 rotate-1 hover:rotate-0 transition-transform duration-300 border border-[#e3d9ad]">
+              <div className="absolute -top-6 right-8">
+                <PaperclipIcon />
+              </div>
 
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href="https://www.linkedin.com/in/adriana-p%C3%A9rez-3b3b80214/"
-              className="flex items-center gap-2 bg-white text-purple-900 px-6 py-3 rounded-full text-sm hover:bg-purple-50 transition transform hover:scale-105 shadow-lg">
-              <Linkedin size={20} />
-              <span>Adriana Pérez</span>
-            </a>
-            <a href="mailto:adrianaperez1796@gmail.com"
-              className="flex items-center gap-2 bg-white text-purple-900 px-6 py-3 rounded-full text-sm hover:bg-purple-50 transition transform hover:scale-105 shadow-lg">
-              <Mail size={20} />
-              <span>adrianaperez1796@gmail.com</span>
-            </a>
-            <a href="https://github.com/AdrianaPerezL"
-              className="flex items-center gap-2 bg-white text-purple-900 px-6 py-3 rounded-full text-sm hover:bg-purple-50 transition transform hover:scale-105 shadow-lg">
-              <Github size={20} />
-              <span>@AdrianaPerezL</span>
-            </a>
+              <div className="mb-6">
+                <h3 className="font-serif text-2xl font-bold text-[#c8374a] mb-2">Education</h3>
+                <ul className="space-y-2 text-sm text-[#3b2a22]">
+                  <li>
+                    <p className="font-bold">Software Development &amp; Data Science Engineering</p>
+                    <p className="text-[#5c483d]">Universidad Evangélica de El Salvador • Second year</p>
+                  </li>
+                  <li>
+                    <p className="font-bold">Web Frontend Development</p>
+                    <p className="text-[#5c483d]">Conexión • 2023</p>
+                  </li>
+                  <li>
+                    <p className="font-bold">Full Stack Jr.</p>
+                    <p className="text-[#5c483d]">Kodigo • 2022</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mb-6">
+                <h3 className="font-serif text-2xl font-bold text-[#c8374a] mb-3">
+                  Technical Skills
+                </h3>
+                <div className="space-y-3">
+                  {skillGroups.map((group) => (
+                    <div key={group.title}>
+                      <div className="flex items-center gap-2 font-bold text-sm mb-1.5 text-[#3b2a22]">
+                        <span className="text-[#c8374a]">{group.icon}</span>
+                        <span>{group.title}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {group.items.map((item) => (
+                          <span
+                            key={item}
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${group.badge}`}
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-dashed border-[#c8b98b]">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#c8374a] mb-1">Languages</h3>
+                  <p className="text-sm">Spanish (Native) | English</p>
+                </div>
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#c8374a] mb-1">Focus</h3>
+                  <p className="text-sm">Web Dev | Technical Art | Automation</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="sobre-mi" className="py-20 bg-[#ffffff]">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            <div>
-              <div className="w-96 h-96  rounded-3xl flex items-center justify-center text-9xl mb-8 transform rotate-3 hover:rotate-0 transition mx-auto md:mx-0">
+      {/* Sección de Proyectos  */}
+      <section id="proyectos" className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#d9eb8d] drop-shadow mb-2">
+            Featured Projects
+          </h2>
+          <p className="text-[#f5f2d8]/80 text-sm sm:text-base">
+            React • Python • Roblox • Unreal Engine 5
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-10">
+          {projects.map((project, idx) => (
+            <article
+              key={idx}
+              className={`relative bg-[#fdfcf4] p-4 pb-6 rounded-sm shadow-2xl ${project.tilt} hover:rotate-0 hover:-translate-y-1 transition-all duration-300`}
+            >
+              <WashiTape color={project.tapeColor} />
+
+              <div className="h-52 overflow-hidden bg-[#2b1e19]/10 mb-4 border border-[#e3d9ad]">
                 <img
-                  src={photoAdriana}
-                  alt="Adriana Pérez"
+                  src={project.image}
+                  alt={project.title}
                   className="w-full h-full object-cover"
                 />
               </div>
-            </div>
 
-            <div>
-              <h2 className="font-display text-5xl font-bold text-purple-900 mb-6">About</h2>
-              <div className="space-y-4 text-purple-900 text-lg">
-                <p className="leading-relaxed">
-                  I’m a Software Engineering student with over two years of experience in web development, focusing mainly on frontend technologies. I’m passionate about creating modern, functional, and scalable applications, combining user-centered design with clean and efficient code
+              <div className="px-2">
+                <h3 className="font-serif text-2xl font-bold text-[#c8374a] mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-[#4a372f] leading-relaxed mb-4">
+                  {project.description}
                 </p>
-                <p className="leading-relaxed">
-                  I have knowledge in technical art and a growing interest in game development, allowing me to bridge the gap between visual creativity and technical problem-solving.                </p>
-                <p className="leading-relaxed">
-                  My goal is to transform ideas into clean, efficient code while continuously learning and tackling new technical challenges. I’m currently exploring areas such as web development, scripting, asset optimization, and process automation, aiming to expand my skills and contribute to innovative, creative projects.
-                </p>
-              </div>
 
-              <div className="mt-8 bg-[#f2ecef] rounded-3xl p-6 shadow-xl">
-                <h3 className="font-display text-2xl font-bold text-purple-900 mb-4">Education</h3>
-                <div className="space-y-3">
-                  <div>
-                    <p className="font-semibold text-purple-900">Software Development and Data Science Engineering</p>
-                    <p className="text-purple-700 text-sm">Universidad Evangélica de El Salvador • Second year</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-purple-900">Web frontend development</p>
-                    <p className="text-purple-700 text-sm">Conexión • 2023</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-purple-900">Full Stack Jr.</p>
-                    <p className="text-purple-700 text-sm">Kodigo • 2022</p>
-                  </div>
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="bg-[#eef6db] text-[#3f6212] px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[#cde0a5]"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Projects Section */}
-      <section id="proyectos" className="py-20 bg-[#b6b0ee] relative overflow-hidden">
-        <div className="absolute top-20 left-20 text-white text-3xl animate-pulse">✦</div>
-        <div className="absolute bottom-32 right-32 text-white text-2xl animate-pulse delay-100">✦</div>
-
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-7xl md:text-6xl font-bold text-purple-900 mb-4">Projects</h2>
-            <p className="text-xl text-purple-700">Full Stack • React + Python + Game development</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {projects.map((project, idx) => (
-              <div key={idx} className="bg-white rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition transform hover:-translate-y-2">
-                {project.image ? (
-                  <div className="h-56 relative overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className={`h-56 bg-gradient-to-br ${project.color} flex items-center justify-center text-white text-8xl`}>
-                    {project.emoji}
-                  </div>
-                )}
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold text-purple-900 mb-3">{project.title}</h3>
-                  <p className="text-purple-700 mb-4 leading-relaxed">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tech.map((tech, i) => (
-                      <span key={i} className="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-4">
-                    <a href={project.github} className="flex items-center gap-2 text-purple-600 hover:text-purple-800 font-semibold transition">
-                      <Github size={20} />
-                      <span>Code</span>
+                <div className="flex gap-5 text-sm font-bold">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 text-[#3b2a22] hover:text-[#c8374a] transition"
+                  >
+                    <Github size={18} />
+                    <span>Code</span>
+                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-1.5 text-[#c8374a] hover:text-[#9c2435] transition"
+                    >
+                      <ExternalLink size={18} />
+                      <span>Demo</span>
                     </a>
-                    {project.demo && (
-                      <a href={project.demo} className="flex items-center gap-2 text-purple-600 hover:text-purple-800 font-semibold transition">
-                        <ExternalLink size={20} />
-                        <span>Demo</span>
-                      </a>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="habilidades" className="py-20 bg-[#f2ecef] via-orange-100 to-orange-50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-5xl md:text-6xl font-bold text-purple-900 mb-4">Technical Skills</h2>
-            <p className="text-xl text-purple-700">Technical skills I use to build my projects</p>
-          </div>
+      {/* Sección Contacto */}
+      <section id="contacto" className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+        <div className="gingham-pink rounded-3xl p-4 sm:p-6 shadow-2xl">
+          <div className="paper-cream rounded-2xl p-8 sm:p-10 text-center">
+            <h2 className="font-serif text-4xl font-bold text-[#c8374a] mb-3">
+              Let’s Work Together!
+            </h2>
+            <p className="text-[#4a372f] mb-8 max-w-lg mx-auto text-sm sm:text-base">
+              I’m always open to collaborating on creative web apps, scripting, or game development
+              projects.
+            </p>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-
-            {/* Frontend */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                  <Code2 size={32} />
-                </div>
-                <h3 className="text-3xl font-bold text-purple-900">Frontend</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-blue-50 rounded-xl p-4 text-center hover:bg-blue-100 transition">
-                  <p className="font-bold text-blue-900">React</p>
-                  <p className="text-xs text-blue-700">1 year</p>
-                </div>
-                <div className="bg-blue-50 rounded-xl p-4 text-center hover:bg-blue-100 transition">
-                  <p className="font-bold text-blue-900">JavaScript</p>
-                  <p className="text-xs text-blue-700">ES6+</p>
-                </div>
-                <div className="bg-blue-50 rounded-xl p-4 text-center hover:bg-blue-100 transition">
-                  <p className="font-bold text-blue-900">HTML5</p>
-                  <p className="text-xs text-blue-700">Advanced</p>
-                </div>
-                <div className="bg-blue-50 rounded-xl p-4 text-center hover:bg-blue-100 transition">
-                  <p className="font-bold text-blue-900">CSS3</p>
-                  <p className="text-xs text-blue-700">Tailwind</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Game Development */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                  <Gamepad2 size={32} />
-                </div>
-                <h3 className="text-3xl font-bold text-purple-900">Game Dev</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-purple-50 rounded-xl p-4 text-center hover:bg-purple-100 transition">
-                  <p className="font-bold text-purple-900">Blender</p>
-                  <p className="text-xs text-purple-700">3D Modeling</p>
-                </div>
-                <div className="bg-purple-50 rounded-xl p-4 text-center hover:bg-purple-100 transition">
-                  <p className="font-bold text-purple-900">Unreal Engine</p>
-                  <p className="text-xs text-purple-700">Game Engine</p>
-                </div>
-                <div className="bg-purple-50 rounded-xl p-4 text-center hover:bg-purple-100 transition col-span-2">
-                  <p className="font-bold text-purple-900">Lua</p>
-                  <p className="text-xs text-purple-700">Scripting</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Backend & CMS */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                  <Server size={32} />
-                </div>
-                <h3 className="text-3xl font-bold text-purple-900">Backend & Databases</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">Python</p>
-                  <p className="text-xs text-green-700">Scripting</p>
-                </div>
-                <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">.NET/C#</p>
-                  <p className="text-xs text-green-700">REST API Development</p>
-                </div>
-                <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">MySQL</p>
-                  <p className="text-xs text-green-700">Relational Database</p>
-                </div>
-                <div className="bg-green-50 rounded-xl p-4 text-center hover:bg-green-100 transition">
-                  <p className="font-bold text-green-900">MongoDB</p>
-                  <p className="text-xs text-green-700">NoSQL Database</p>
-                </div>
-              </div>
-            </div>
-
-            {/* AI */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                  <BrainCircuit size={32} />
-                </div>
-                <h3 className="text-3xl font-bold text-purple-900">AI & ML</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-pink-50 rounded-xl p-4 text-center hover:bg-pink-100 transition">
-                  <p className="font-bold text-pink-900">ComfyUI</p>
-                  <p className="text-xs text-pink-700">Workflows</p>
-                </div>
-                <div className="bg-pink-50 rounded-xl p-4 text-center hover:bg-pink-100 transition">
-                  <p className="font-bold text-pink-900">Blender AI</p>
-                  <p className="text-xs text-pink-700">Integration</p>
-                </div>
-                <div className="bg-pink-50 rounded-xl p-4 text-center hover:bg-pink-100 transition">
-                  <p className="font-bold text-pink-900">Prompt Eng</p>
-                  <p className="text-xs text-pink-700">AI Prompting</p>
-                </div>
-                <div className="bg-pink-50 rounded-xl p-4 text-center hover:bg-pink-100 transition">
-                  <p className="font-bold text-pink-900">Synthetic Data</p>
-                  <p className="text-xs text-pink-700">Generation</p>
-                </div>
-              </div>
-            </div>
-
-
-            {/* Tools */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition md:col-span-2">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-fuchsia-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                  <Wrench size={32} />
-                </div>
-                <h3 className="text-3xl font-bold text-purple-900">Tools</h3>
-              </div>
-              <div className="grid grid-cols-3 md:grid-cols-5 gap-3">
-                <div className="bg-fuchsia-50 rounded-xl p-4 text-center hover:bg-fuchsia-100 transition">
-                  <p className="font-bold text-fuchsia-900">Git</p>
-                  <p className="text-xs text-fuchsia-700">Version Control</p>
-                </div>
-                <div className="bg-fuchsia-50 rounded-xl p-4 text-center hover:bg-fuchsia-100 transition">
-                  <p className="font-bold text-fuchsia-900">GitHub</p>
-                  <p className="text-xs text-fuchsia-700">Portfolio</p>
-                </div>
-                <div className="bg-fuchsia-50 rounded-xl p-4 text-center hover:bg-fuchsia-100 transition">
-                  <p className="font-bold text-fuchsia-900">VS Code</p>
-                  <p className="text-xs text-fuchsia-700">IDE</p>
-                </div>
-                <div className="bg-fuchsia-50 rounded-xl p-4 text-center hover:bg-fuchsia-100 transition">
-                  <p className="font-bold text-fuchsia-900">Postman</p>
-                  <p className="text-xs text-fuchsia-700">API Testing</p>
-                </div>
-                <div className="bg-fuchsia-50 rounded-xl p-4 text-center hover:bg-fuchsia-100 transition">
-                  <p className="font-bold text-fuchsia-900">Digital Ocean</p>
-                  <p className="text-xs text-fuchsia-700">Cloud</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section
-        id="contacto" className="py-32 bg-[#b6b0ee] relative overflow-hidden min-h-screen flex items-center"
-      >
-
-        {/* Estrellas decorativas */}
-        <div className="absolute top-20 left-20 text-purple-600 text-5xl animate-pulse z-10">✦</div>
-        <div className="absolute top-32 right-32 text-purple-600 text-4xl animate-pulse delay-100 z-10">✦</div>
-        <div className="absolute bottom-32 left-32 text-purple-600 text-4xl animate-pulse delay-200 z-10">✦</div>
-        <div className="absolute bottom-40 right-24 text-purple-600 text-3xl animate-pulse delay-300 z-10">✦</div>
-
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="grid md:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
-            <div className="flex justify-center md:justify-start">
-              <img
-                src={contactbackground}
-                alt="Let's work together"
-                className="w-full max-w-sm md:max-w-2xl"
-              />
-            </div>
-            <div className="flex flex-col gap-6 w-full max-w-md md:max-w-lg mx-auto md:mx-0">
-
-              <a href="mailto:adrianaperez1796@gmail.com"
-                className="flex items-center justify-center gap-4 bg-white text-purple-900 px-8 py-5 rounded-full text-sm md:text-lg hover:bg-purple-50 transition transform hover:scale-105 shadow-xl">
-                <Mail size={24} />
-                <span className="font-semibold">adrianaperez1796@gmail.com</span>
+            <div className="flex flex-wrap justify-center gap-3">
+              <a
+                href="mailto:adrianaperez1796@gmail.com"
+                className="flex items-center gap-2 bg-[#e86375] hover:bg-[#c8374a] text-white px-5 py-3 rounded-full text-sm font-semibold shadow transition"
+              >
+                <Mail size={18} />
+                <span>adrianaperez1796@gmail.com</span>
               </a>
-
-              <a href="https://www.linkedin.com/in/adriana-pérez-3b3b80214"
-                className="flex items-center justify-center gap-4 bg-white text-purple-900 px-8 py-5 rounded-full text-base md:text-lg hover:bg-purple-50 transition transform hover:scale-105 shadow-xl">
-                <Linkedin size={24} />
-                <span className="font-semibold">Adriana Pérez</span>
+              <a
+                href="https://www.linkedin.com/in/adriana-p%C3%A9rez-3b3b80214/"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 bg-white hover:bg-[#f4f9e8] text-[#3b2a22] px-5 py-3 rounded-full text-sm font-semibold shadow transition border border-[#e3d9ad]"
+              >
+                <Linkedin size={18} />
+                <span>LinkedIn</span>
               </a>
-
-              <a href="https://github.com/AdrianaPerezL"
-                className="flex items-center justify-center gap-4 bg-white text-purple-900 px-8 py-5 rounded-full text-base md:text-lg hover:bg-purple-50 transition transform hover:scale-105 shadow-xl">
-                <Github size={24} />
-                <span className="font-semibold">AdrianaPerezL</span>
+              <a
+                href="https://github.com/AdrianaPerezL"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 bg-white hover:bg-[#f4f9e8] text-[#3b2a22] px-5 py-3 rounded-full text-sm font-semibold shadow transition border border-[#e3d9ad]"
+              >
+                <Github size={18} />
+                <span>GitHub</span>
               </a>
-
-              <a href="tel:+50379115254"
-                className="flex items-center justify-center gap-4 bg-white text-purple-900 px-8 py-5 rounded-full text-base md:text-lg hover:bg-purple-50 transition transform hover:scale-105 shadow-xl">
-                <Smartphone size={24} />
-                <span className="font-semibold">+503 7911-5254</span>
+              <a
+                href="tel:+50379115254"
+                className="flex items-center gap-2 bg-white hover:bg-[#f4f9e8] text-[#3b2a22] px-5 py-3 rounded-full text-sm font-semibold shadow transition border border-[#e3d9ad]"
+              >
+                <Smartphone size={18} />
+                <span>+503 7911-5254</span>
               </a>
-
             </div>
-
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#545454] text-white py-8">
-        <div className="container mx-auto px-6 text-center">
-          <p className="text-purple-200">© 2025 Adriana Pérez • Made with ❤️</p>
-          <div className="flex justify-center gap-6 mt-4">
-            <a href="https://github.com/AdrianaPerezL" className="hover:text-purple-300 transition">
-              <Github size={24} />
-            </a>
-            <a href="https://www.linkedin.com/in/adriana-pérez-3b3b80214" className="hover:text-purple-300 transition">
-              <Linkedin size={24} />
-            </a>
-            <a href="mailto:adrianaperez1796@gmail.com" className="hover:text-purple-300 transition">
-              <Mail size={24} />
-            </a>
-          </div>
-        </div>
+      <footer className="border-t border-[#a3d278]/25 py-8 text-center text-[#f5f2d8]/80 text-sm">
+        <p className="flex items-center justify-center gap-1.5">
+          © 2026 Adriana Pérez • Made with{' '}
+          <Heart size={15} className="text-[#e86375] fill-[#e86375]" />
+        </p>
       </footer>
     </div>
   );
